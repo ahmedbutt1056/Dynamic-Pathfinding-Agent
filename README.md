@@ -1,83 +1,232 @@
-Project Overview
+Dynamic Pathfinding Agent
 
-This project implements a Dynamic Pathfinding Agent in a grid-based environment.
-The agent finds a path from a Start node to a Goal node using Informed Search Algorithms.
+A grid-based Dynamic Path Planning System using A* and Greedy Best First Search with real-time obstacle re-planning.
 
-The environment is dynamic — new obstacles can appear while the agent is moving.
-If the current path becomes blocked, the agent automatically re-plans a new path from its current position.
+📖 Project Description
 
-This project demonstrates real-world path planning concepts used in robotics and navigation systems.
+The Dynamic Pathfinding Agent is a grid-based navigation system that computes a path from a Start node to a Goal node using Informed Search Algorithms.
 
-Features
+Unlike static pathfinding systems, this implementation supports:
 
-Dynamic Grid Size (user-defined rows and columns)
+Dynamic obstacle generation
 
-Random Obstacle Generation (based on user-defined density)
+Real-time obstacle spawning
 
-Interactive Obstacle Placement and Removal (mouse controls)
+Automatic path re-planning
 
-A* Search Algorithm
+This simulates real-world navigation scenarios such as robotics, autonomous vehicles, and intelligent agents.
 
-Greedy Best First Search Algorithm
+🎯 Objectives
 
-Manhattan Distance Heuristic
+✔ Implement A* Search
+✔ Implement Greedy Best First Search
+✔ Support Manhattan & Euclidean Heuristics
+✔ Handle Dynamic Obstacles
+✔ Perform Automatic Re-Planning
+✔ Display Real-Time Metrics
 
-Euclidean Distance Heuristic
+🧠 Algorithms Implemented
+🔹 A* Search
 
-Dynamic Obstacle Spawning During Movement
+Uses the evaluation function:
 
-Automatic Path Re-Planning
+f(n) = g(n) + h(n)
 
-Real-Time Performance Metrics Display
+g(n) → Cost from start node to current node
+
+h(n) → Heuristic estimate to goal
+
+✅ Guarantees optimal path (with admissible heuristic)
+
+🔹 Greedy Best First Search
+
+Uses:
+
+f(n) = h(n)
+
+Selects the node that appears closest to the goal
+
+Faster in simple environments
+
+Not always optimal
+
+📐 Heuristics Used
+📍 Manhattan Distance
+
+Used for grid movement without diagonals.
+
+∣
+𝑥
+1
+−
+𝑥
+2
+∣
++
+∣
+𝑦
+1
+−
+𝑦
+2
+∣
+∣x
+1
+	​
+
+−x
+2
+	​
+
+∣+∣y
+1
+	​
+
+−y
+2
+	​
+
+∣
+📍 Euclidean Distance
+
+Straight-line distance between two points.
+
+√
+(
+(
+𝑥
+1
+−
+𝑥
+2
+)
+2
++
+(
+𝑦
+1
+−
+𝑦
+2
+)
+2
+)
+√((x
+1
+	​
+
+−x
+2
+	​
+
+)
+2
++(y
+1
+	​
+
+−y
+2
+	​
+
+)
+2
+)
+⚙ System Features
+
+🔲 Dynamic Grid Size (User Input)
+
+🎲 Random Obstacle Generation
+
+🖱 Interactive Obstacle Editing
+
+🔄 Dynamic Obstacle Spawning
+
+♻ Automatic Re-Planning
+
+📊 Performance Metrics Display
+
+🎨 Color-Coded Visualization
+
+🟡 Frontier Nodes
+
+🔵 Visited Nodes
+
+🟢 Final Path
 
 🛠 Installation
 
-Make sure Python 3.10 or higher is installed.
+Ensure Python 3.10+ is installed.
 
-Install the required dependency:
+Install dependency:
+
 pip install pygame
+▶ How to Run
 
-▶ How to Run the Project
-Open the terminal inside the project folder and run:
+Inside project folder, execute:
+
 python assignment_dynamic.py
 
-After running the program, enter the following inputs:
-Number of Rows
-Number of Columns
+Then enter:
+
+Rows
+
+Columns
+
 Obstacle Density (Recommended: 0.2)
-Dynamic Spawn Probability (Recommended: 0.05)
+
+Spawn Probability (Recommended: 0.05)
 
 🎮 Controls
-Key	Action
+Key	Function
 A	Select A* Algorithm
 G	Select Greedy Search
-M	Use Manhattan Heuristic
-E	Use Euclidean Heuristic
+M	Manhattan Heuristic
+E	Euclidean Heuristic
 SPACE	Start Search
 Left Click	Add Obstacle
 Right Click	Remove Obstacle
-
 📊 Performance Metrics
+
 The system displays:
 
 Nodes Visited
 
 Path Cost
 
-Execution Time (in milliseconds)
+Execution Time (milliseconds)
 
+🔁 Dynamic Re-Planning Mechanism
 
-Dynamic Re-Planning
+During traversal:
 
-While the agent is moving, new obstacles may randomly appear.
-If a new obstacle blocks the remaining path:
+New obstacles may spawn randomly.
 
-The agent detects the blockage.
+If the current path becomes blocked,
 
-The agent stops movement.
+The agent detects the collision.
 
-The search algorithm runs again from the current position.
+The search algorithm is re-executed from the current position.
 
 The agent continues toward the goal.
 
-This simulates real-world dynamic navigation systems.
+This ensures adaptive and intelligent navigation.
+
+🧪 Test Cases
+✅ Best Case Scenario
+
+Low obstacle density
+
+Minimal node expansion
+
+Fast execution
+
+❌ Worst Case Scenario
+
+High obstacle density
+
+Large search space exploration
+
+Increased execution time
+
+Screenshots are available in the /screenshots directory.
